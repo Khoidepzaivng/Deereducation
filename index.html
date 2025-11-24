@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AI EXCLUSIVE ACCESS</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Exo+2:wght@300;400;600&display=swap');
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      height: 100vh;
+      background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+      font-family: 'Exo 2', sans-serif;
+      color: #e0e0ff;
+      overflow: hidden;
+      position: relative;
+    }
+
+    /* Particle Background */
+    #particles-js {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      top: 0; left: 0;
+      z-index: 1;
+    }
+
+    .container {
+      position: relative;
+      z-index: 10;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .logo {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 4rem;
+      background: linear-gradient(90deg, #00f5ff, #ff00ff, #00ff9d);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 3rem;
+      text-shadow: 0 0 30px rgba(0, 255, 255, 0.5);
+      animation: glow 3s infinite alternate;
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 20px rgba(0, 255, 255, 0.5); }
+      to { text-shadow: 0 0 40px rgba(255, 0, 255, 0.8); }
+    }
+
+    .access-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+      max-width: 900px;
+      width: 100%;
+    }
+
+    .card {
+      background: rgba(20, 20, 40, 0.6);
+      backdrop-filter: blur(15px);
+      border-radius: 20px;
+      padding: 40px 30px;
+      text-align: center;
+      border: 1px solid rgba(100, 255, 255, 0.2);
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+      transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(0, 255, 255, 0.1), transparent);
+      transition: 0.7s;
+    }
+
+    .card:hover::before {
+      left: 100%;
+    }
+
+    .card:hover {
+      transform: translateY(-15px);
+      box-shadow: 0 20px 60px rgba(0, 255, 255, 0.2);
+      border-color: #00f5ff;
+    }
+
+    .card.vip {
+      border-image: linear-gradient(45deg, #ff00ff, #00ffff) 1;
+    }
+
+    .card-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 2.2rem;
+      margin-bottom: 15px;
+      background: linear-gradient(45deg, #00ffff, #ff00ff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .card.vip .card-title { background: linear-gradient(45deg, #ff00ff, #00ffff, #ffd700); -webkit-background-clip: text; color: transparent; }
+
+    .card-desc {
+      font-size: 1.1rem;
+      opacity: 0.9;
+      margin-bottom: 20px;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 8px 20px;
+      border-radius: 50px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 1px;
+    }
+
+    .badge.vip {
+      background: linear-gradient(45deg, #ff00ff, #8000ff);
+      color: white;
+      box-shadow: 0 0 20px rgba(255, 0, 255, 0.5);
+    }
+
+    .badge.normal {
+      background: linear-gradient(45deg, #00ffff, #0088ff);
+      color: white;
+    }
+
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0, 0, 0, 0.95);
+      backdrop-filter: blur(10px);
+      z-index: 100;
+      justify-content: center;
+      align-items: center;
+      opacity: 0;
+      transition: opacity 0.6s ease;
+    }
+
+    .modal.active {
+      display: flex;
+      opacity: 1;
+    }
+
+    .modal-content {
+      background: linear-gradient(135deg, rgba(20, 20, 60, 0.9), rgba(60, 20, 80, 0.8));
+      padding: 50px 40px;
+      border-radius: 25px;
+      width: 90%;
+      max-width: 500px;
+      text-align: center;
+      border: 1px solid rgba(0, 255, 255, 0.3);
+      box-shadow: 0 0 80px rgba(0, 255, 255, 0.3);
+      transform: scale(0.8);
+      transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.2);
+    }
+
+    .modal.active .modal-content {
+      transform: scale(1);
+    }
+
+    .modal-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: 2.5rem;
+      margin-bottom: 20px;
+      background: linear-gradient(45deg, #00ffff, #ff00ff);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    input[type="password"] {
+      width: 100%;
+      padding: 18px;
+      margin: 20px 0;
+      border: none;
+      border-radius: 50px;
+      background: rgba(255, 255, 255, 0.1);
+      color: white;
+      font-size: 1.1rem;
+      text-align: center;
+      border: 1px solid rgba(0, 255, 255, 0.3);
+      transition: all 0.4s;
+    }
+
+    input[type="password"]:focus {
+      outline: none;
+      box-shadow: 0 0 20px rgba(0, 255, 255, 0.6);
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .btn {
+      padding: 15px 40px;
+      margin: 10px;
+      border: none;
+      border-radius: 50px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.4s;
+      font-size: 1.1rem;
+    }
+
+    .btn-primary {
+      background: linear-gradient(45deg, #00ffff, #0088ff);
+      color: white;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 30px rgba(0, 255, 255, 0.4);
+    }
+
+    .warning {
+      margin-top: 30px;
+      padding: 20px;
+      background: rgba(255, 0, 100, 0.15);
+      border: 1px solid #ff0066;
+      border-radius: 15px;
+      color: #ff6699;
+      font-weight: 600;
+      font-size: 1.1rem;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 0.8; }
+      50% { opacity: 1; }
+    }
+
+    .success {
+      color: #00ff9d;
+      font-size: 1.4rem;
+      margin: 20px 0;
+      animation: success 1s ease;
+    }
+
+    @keyframes success {
+      0% { transform: scale(0.5); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 20px;
+      right: 25px;
+      font-size: 2rem;
+      cursor: pointer;
+      color: #888;
+      transition: 0.3s;
+    }
+
+    .close-btn:hover { color: #fff; }
+  </style>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"/>
+</head>
+<body>
+
+  <div id="particles-js"></div>
+
+  <div class="container">
+    <h1 class="logo">Seoul Vietnamese</h1>
+
+    <div class="access-grid">
+      <div class="card vip" onclick="openModal('vip')">
+        <h3 class="card-title">VIP MEMBER</h3>
+        <p class="card-desc">Truy cập nội dung độc quyền cao cấp</p>
+        <span class="badge vip">PREMIUM ONLY</span>
+      </div>
+
+      <div class="card" onclick="openModal('normal')">
+        <h3 class="card-title">FREE MEMBER</h3>
+        <p class="card-desc">Nội dung dành cho thành viên cơ bản</p>
+        <span class="badge normal">MIỄN PHÍ</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal -->
+  <div id="accessModal" class="modal">
+    <div class="modal-content">
+      <span class="close-btn" onclick="closeModal()">&times;</span>
+      <h2 class="modal-title" id="modalTitle">VIP ACCESS</h2>
+      <p id="modalDesc">Vui lòng nhập mật khẩu để tiếp tục</p>
+
+      <input type="password" id="passwordInput" placeholder="Nhập mật khẩu..." />
+      
+      <div id="result"></div>
+
+      <button class="btn btn-primary" onclick="checkPassword()">XÁC NHẬN</button>
+      <button class="btn" style="background:rgba(255,255,255,0.1);color:#ccc;" onclick="closeModal()">Hủy</button>
+
+      <div class="warning">
+        ⚠️ TUYỆT ĐỐI KHÔNG ĐƯỢC CHIA SẺ LINK !!
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+  <script>
+    // Particles.js config - hiệu ứng hạt sáng công nghệ
+    particlesJS("particles-js", {
+      "particles": {
+        "number": { "value": 80, "density": { "enable": true, "value_area": 800 } },
+        "color": { "value": ["#00ffff", "#ff00ff", "#9400ff"] },
+        "shape": { "type": "circle" },
+        "opacity": { "value": 0.6, "random": true },
+        "size": { "value": 3, "random": true },
+        "line_linked": { "enable": true, "distance": 150, "color": "#00ffff", "opacity": 0.2, "width": 1 },
+        "move": { "enable": true, "speed": 2, "direction": "none", "random": false, "straight": false, "out_mode": "out" }
+      },
+      "interactivity": {
+        "detect_on": "canvas",
+        "events": {
+          "onhover": { "enable": true, "mode": "repulse" },
+          "onclick": { "enable": true, "mode": "push" },
+          "resize": true
+        }
+      },
+      "retina_detect": true
+    });
+
+    let currentType = '';
+
+    function openModal(type) {
+      currentType = type;
+      document.getElementById('accessModal').classList.add('active');
+      document.getElementById('passwordInput').value = '';
+      document.getElementById('result').innerHTML = '';
+
+      if (type === 'vip') {
+        document.getElementById('modalTitle').textContent = 'VIP EXCLUSIVE ACCESS';
+        document.getElementById('modalDesc').textContent = 'Chỉ dành cho thành viên VIP - Nhập mật khẩu';
+      } else {
+        document.getElementById('modalTitle').textContent = 'THÀNH VIÊN THƯỜNG';
+        document.getElementById('modalDesc').textContent = 'Nhấn Xác nhận để truy cập';
+        document.getElementById('passwordInput').style.display = 'none';
+      }
+    }
+
+    function closeModal() {
+      document.getElementById('accessModal').classList.remove('active');
+    }
+
+    function checkPassword() {
+      const input = document.getElementById('passwordInput').value;
+      const result = document.getElementById('result');
+
+      if (currentType === 'vip') {
+        if (input === '091993010810982087109830') {
+          result.innerHTML = `<div class="success">✓ Truy cập thành công!</div>
+            <p>Đang chuyển hướng...</p>`;
+          setTimeout(() => {
+            window.location.href = 'https://drive.google.com/drive/folders/1bLA5X8-d2zAMF_x9VPO2te4-SBdPPk6A?usp=drive_link';
+          }, 1500);
+        } else {
+          result.innerHTML = `<div style="color:#ff3366; animation: shake 0.5s;">✗ Mật khẩu sai! Thử lại.</div>`;
+          document.getElementById('passwordInput').style.borderColor = '#ff0066';
+          setTimeout(() => {
+            document.getElementById('passwordInput').style.borderColor = 'rgba(0,255,255,0.3)';
+          }, 2000);
+        }
+      } else {
+        // Thành viên thường - không cần mật khẩu
+        result.innerHTML = `<div class="success">✓ Đang mở nội dung...</div>`;
+        setTimeout(() => {
+          window.open('https://drive.google.com/file/d/11Y6GRA5FXQpzlpe16xVcBlTjRE0P_eNs/view?usp=drive_link', '_blank');
+          closeModal();
+        }, 1200);
+      }
+    }
+
+    // Đóng modal khi click ngoài
+    window.onclick = function(e) {
+      if (e.target === document.getElementById('accessModal')) {
+        closeModal();
+      }
+    }
+
+    // Enter để xác nhận
+    document.getElementById('passwordInput').addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') checkPassword();
+    });
+  </script>
+</body>
+</html>
